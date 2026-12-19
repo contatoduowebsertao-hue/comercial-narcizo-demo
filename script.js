@@ -18,6 +18,10 @@
     limpeza: "Limpeza"
   };
 
+  function normalizeText(value) {
+    return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("pt-BR");
+  }
+
   function localDate(date = new Date()) {
     return new Date(date.getFullYear(), date.getMonth(), date.getDate());
   }
@@ -35,7 +39,24 @@
     const start = parseDate(promo.dataInicial);
     const end = parseDate(promo.dataFinal);
     const today = localDate();
-    return promo.status === "publicada" && start && end && start <= today && today <= end;
+    return promo.status === "publicada" && start && end && start <= end && start <= today && today <= end;
+  }
+
+  function isValidPromo(promo) {
+    return promo
+      && typeof promo.nome === "string"
+      && promo.nome.trim().length > 0
+      && typeof promo.categoria === "string"
+      && Object.hasOwn(categoryNames, promo.categoria)
+      && typeof promo.unidade === "string"
+      && promo.unidade.trim().length > 0
+      && typeof promo.imagem === "string"
+      && Number.isFinite(promo.precoPromocional)
+      && promo.precoPromocional >= 0
+      && (promo.precoAnterior === null || (Number.isFinite(promo.precoAnterior) && promo.precoAnterior >= 0))
+      && Boolean(parseDate(promo.dataInicial))
+      && Boolean(parseDate(promo.dataFinal))
+      && (promo.status === "publicada" || promo.status === "rascunho");
   }
 
   function formatPrice(price) {
@@ -56,6 +77,8 @@
     image.src = promo.imagem;
     image.alt = promo.nome;
     image.loading = "lazy";
+    image.decoding = "async";
+    image.sizes = "(max-width: 640px) 50vw, (max-width: 900px) 50vw, 25vw";
     image.addEventListener("error", () => {
       image.hidden = true;
       imageWrap.classList.add("image-unavailable");
@@ -97,20 +120,31 @@
   }
 
   function renderPromos() {
-    const query = searchInput.value.trim().toLocaleLowerCase("pt-BR");
+    const query = searchInput.value.trim();
     const visiblePromos = promoList
+      .filter(isValidPromo)
       .filter(isActive)
       .filter((promo) => activeCategory === "todas" || promo.categoria === activeCategory)
-      .filter((promo) => promo.nome.toLocaleLowerCase("pt-BR").includes(query));
+      .filter((promo) => normalizeText(promo.nome).includes(normalizeText(query)));
 
     grid.replaceChildren(...visiblePromos.map(createProductCard));
     emptyState.hidden = visiblePromos.length > 0;
+    document.querySelector("#offer-results").textContent = visiblePromos.length
+      ? `${visiblePromos.length} ${visiblePromos.length === 1 ? "oferta demonstrativa encontrada" : "ofertas demonstrativas encontradas"}.`
+      : "Nenhuma oferta demonstrativa encontrada.";
   }
 
   const aboutImage = document.querySelector(".about-image");
   aboutImage.addEventListener("error", () => {
     aboutImage.closest(".about-image-wrap").classList.add("image-unavailable");
   }, { once: true });
+
+  document.querySelectorAll(".category-photo").forEach((image) => {
+    image.addEventListener("error", () => {
+      image.hidden = true;
+      image.closest(".category-card").classList.add("image-unavailable");
+    }, { once: true });
+  });
 
   categoryFilters.addEventListener("click", (event) => {
     const button = event.target.closest("[data-category]");
@@ -134,7 +168,8 @@
         chip.setAttribute("aria-pressed", String(selected));
       });
       renderPromos();
-      document.querySelector("#ofertas").scrollIntoView({ behavior: "smooth" });
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.querySelector("#ofertas").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
     });
   });
 
@@ -165,6 +200,41 @@
       menuToggle.setAttribute("aria-label", "Abrir menu");
     }
   });
+  nav.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+      nav.classList.remove("is-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Abrir menu");
+      menuToggle.focus();
+    }
+  });
+
+  const contact = window.DUOWEB_CONTACT || {};
+  const proposalLink = document.querySelector("#proposal-link");
+  const contactPending = document.querySelector("#contact-pending");
+  const contactNote = document.querySelector("#contact-channel-note");
+  const whatsapp = typeof contact.whatsapp === "string" ? contact.whatsapp.replace(/\D/g, "") : "";
+  const email = typeof contact.email === "string" ? contact.email.trim() : "";
+  if (whatsapp.length >= 11 && whatsapp.length <= 15) {
+    const message = encodeURIComponent("Olá! Gostaria de conversar sobre uma proposta de site para minha empresa.");
+    proposalLink.href = `https://wa.me/${whatsapp}?text=${message}`;
+    proposalLink.target = "_blank";
+    proposalLink.rel = "noopener noreferrer";
+    proposalLink.setAttribute("aria-label", "Solicitar proposta à DuoWeb pelo WhatsApp");
+    proposalLink.querySelector("span").insertAdjacentText("beforebegin", " pelo WhatsApp ");
+    proposalLink.hidden = false;
+    contactPending.hidden = true;
+    contactNote.hidden = false;
+  } else if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    const subject = encodeURIComponent("Pedido de proposta de site");
+    const body = encodeURIComponent("Olá! Gostaria de conversar sobre uma proposta de site para minha empresa.");
+    proposalLink.href = `mailto:${email}?subject=${subject}&body=${body}`;
+    proposalLink.setAttribute("aria-label", "Solicitar proposta à DuoWeb por e-mail");
+    proposalLink.querySelector("span").insertAdjacentText("beforebegin", " por e-mail ");
+    proposalLink.hidden = false;
+    contactPending.hidden = true;
+    contactNote.hidden = false;
+  }
 
   document.querySelector("#current-year").textContent = new Date().getFullYear();
   renderPromos();

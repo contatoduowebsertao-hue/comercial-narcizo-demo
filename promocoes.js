@@ -8,7 +8,7 @@ window.PROMOCOES = [
     precoAnterior: 7.99,
     precoPromocional: 5.49,
     unidade: "kg",
-    imagem: "https://images.unsplash.com/photo-1546094096-0df4bcaaa337?auto=format&fit=crop&w=800&q=80",
+    imagem: "https://images.unsplash.com/photo-1546094096-0df4bcaaa337?auto=format&fit=crop&w=640&q=72",
     dataInicial: "2026-12-01",
     dataFinal: "2027-01-31",
     status: "publicada"
@@ -19,7 +19,7 @@ window.PROMOCOES = [
     precoAnterior: 29.90,
     precoPromocional: 24.90,
     unidade: "pacote de 5 kg",
-    imagem: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=800&q=80",
+    imagem: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=640&q=72",
     dataInicial: "2026-12-01",
     dataFinal: "2027-01-31",
     status: "publicada"
@@ -30,7 +30,7 @@ window.PROMOCOES = [
     precoAnterior: null,
     precoPromocional: 5.29,
     unidade: "litro",
-    imagem: "https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=800&q=80",
+    imagem: "https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=640&q=72",
     dataInicial: "2026-12-01",
     dataFinal: "2027-01-31",
     status: "publicada"
@@ -41,7 +41,7 @@ window.PROMOCOES = [
     precoAnterior: 8.49,
     precoPromocional: 6.99,
     unidade: "litro",
-    imagem: "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=800&q=80",
+    imagem: "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=640&q=72",
     dataInicial: "2026-12-01",
     dataFinal: "2027-01-31",
     status: "publicada"

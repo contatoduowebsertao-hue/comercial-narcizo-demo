@@ -8,11 +8,24 @@
   <meta property="og:title" content="Comercial Narcizo — demonstração">
   <meta property="og:description" content="Uma proposta de vitrine digital para ofertas, categorias e informações da loja.">
   <meta property="og:type" content="website">
-  <link rel="icon" href="data:,">
+  <meta property="og:site_name" content="Comercial Narcizo — demonstração DuoWeb">
+  <meta property="og:url" content="https://contatoduowebsertao-hue.github.io/comercial-narcizo-demo/">
+  <meta property="og:image" content="https://contatoduowebsertao-hue.github.io/comercial-narcizo-demo/assets/images/og-cover.svg">
+  <meta property="og:image:type" content="image/svg+xml">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Proposta de vitrine digital demonstrativa do Comercial Narcizo, por DuoWeb">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Comercial Narcizo — demonstração">
+  <meta name="twitter:description" content="Uma proposta de vitrine digital para ofertas, categorias e informações da loja.">
+  <meta name="twitter:image" content="https://contatoduowebsertao-hue.github.io/comercial-narcizo-demo/assets/images/og-cover.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="canonical" href="https://contatoduowebsertao-hue.github.io/comercial-narcizo-demo/">
   <title>Comercial Narcizo | Vitrine demonstrativa</title>
   <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="stylesheet" href="style.css">
   <script src="promocoes.js" defer></script>
+  <script src="config.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -45,7 +58,7 @@
 
   <main id="conteudo">
     <section class="hero" id="inicio">
-      <div class="hero-photo" aria-hidden="true"></div>
+      <img class="hero-photo" src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&amp;fit=crop&amp;w=1800&amp;q=78" alt="" fetchpriority="high" decoding="async">
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="container hero-content">
         <p class="eyebrow hero-eyebrow"><span></span> Lagoa Grande, Pernambuco</p>
@@ -85,6 +98,9 @@
             <button class="filter-chip" type="button" data-category="mercearia" aria-pressed="false">Mercearia</button>
             <button class="filter-chip" type="button" data-category="laticinios" aria-pressed="false">Laticínios</button>
             <button class="filter-chip" type="button" data-category="bebidas" aria-pressed="false">Bebidas</button>
+            <button class="filter-chip" type="button" data-category="carnes" aria-pressed="false">Carnes</button>
+            <button class="filter-chip" type="button" data-category="higiene" aria-pressed="false">Higiene pessoal</button>
+            <button class="filter-chip" type="button" data-category="limpeza" aria-pressed="false">Limpeza</button>
           </div>
           <label class="search-box">
             <span class="sr-only">Buscar nas ofertas</span>
@@ -94,6 +110,7 @@
         </div>
         <p class="demo-price-note"><span aria-hidden="true">ⓘ</span> Preços, produtos e validade são fictícios. Não representam ofertas reais do estabelecimento.</p>
         <div class="product-grid" id="product-grid" aria-live="polite"></div>
+        <p class="sr-only" id="offer-results" role="status" aria-live="polite"></p>
         <div class="empty-state" id="empty-state" hidden>
           <span aria-hidden="true">⌕</span>
           <h3>Nenhuma oferta por aqui</h3>
@@ -114,24 +131,31 @@
         </div>
         <div class="category-grid">
           <button class="category-card category-produce" type="button" data-category="hortifruti">
+            <img class="category-photo" src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&amp;fit=crop&amp;w=650&amp;q=72" alt="" loading="lazy" decoding="async">
             <span class="category-number">01 / FRESQUINHOS</span><span class="category-name">Hortifruti</span><span class="category-arrow" aria-hidden="true">↗</span>
           </button>
           <button class="category-card category-pantry" type="button" data-category="mercearia">
+            <img class="category-photo" src="https://images.unsplash.com/photo-1604719312566-8912e9c8a213?auto=format&amp;fit=crop&amp;w=650&amp;q=72" alt="" loading="lazy" decoding="async">
             <span class="category-number">02 / TODO DIA</span><span class="category-name">Mercearia</span><span class="category-arrow" aria-hidden="true">↗</span>
           </button>
           <button class="category-card category-dairy" type="button" data-category="laticinios">
+            <img class="category-photo" src="https://images.unsplash.com/photo-1628088062854-d1870b4553da?auto=format&amp;fit=crop&amp;w=650&amp;q=72" alt="" loading="lazy" decoding="async">
             <span class="category-number">03 / GELADINHOS</span><span class="category-name">Laticínios</span><span class="category-arrow" aria-hidden="true">↗</span>
           </button>
           <button class="category-card category-drinks" type="button" data-category="bebidas">
+            <img class="category-photo" src="https://images.unsplash.com/photo-1534353473418-4cfa6c56fd38?auto=format&amp;fit=crop&amp;w=650&amp;q=72" alt="" loading="lazy" decoding="async">
             <span class="category-number">04 / PARA BRINDAR</span><span class="category-name">Bebidas</span><span class="category-arrow" aria-hidden="true">↗</span>
           </button>
           <button class="category-card category-meat" type="button" data-category="carnes">
+            <img class="category-photo" src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&amp;fit=crop&amp;w=650&amp;q=72" alt="" loading="lazy" decoding="async">
             <span class="category-number">05 / PARA A MESA</span><span class="category-name">Carnes</span><span class="category-arrow" aria-hidden="true">↗</span>
           </button>
           <button class="category-card category-care" type="button" data-category="higiene">
+            <img class="category-photo" src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&amp;fit=crop&amp;w=650&amp;q=72" alt="" loading="lazy" decoding="async">
             <span class="category-number">06 / AUTOCUIDADO</span><span class="category-name">Higiene pessoal</span><span class="category-arrow" aria-hidden="true">↗</span>
           </button>
           <button class="category-card category-clean" type="button" data-category="limpeza">
+            <img class="category-photo" src="https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&amp;fit=crop&amp;w=650&amp;q=72" alt="" loading="lazy" decoding="async">
             <span class="category-number">07 / CASA EM ORDEM</span><span class="category-name">Limpeza</span><span class="category-arrow" aria-hidden="true">↗</span>
           </button>
         </div>
@@ -141,7 +165,7 @@
     <section class="about-section" id="sobre">
       <div class="container about-layout">
         <div class="about-image-wrap">
-          <img class="about-image" src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&amp;fit=crop&amp;w=1000&amp;q=82" alt="Banca de frutas e verduras coloridas em um mercado" loading="lazy">
+          <img class="about-image" src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&amp;fit=crop&amp;w=900&amp;q=76" alt="Banca de frutas e verduras coloridas em um mercado" loading="lazy" decoding="async">
           <span class="image-caption">Imagem ilustrativa — substituir por fotografia autorizada da loja.</span>
           <span class="about-seal" aria-hidden="true">DO<br>NOSSO<br>JEITO <b>✳</b></span>
         </div>
@@ -169,26 +193,27 @@
             <span class="detail-icon" aria-hidden="true">◷</span>
             <div><strong>Horário de funcionamento</strong><span>A confirmar com a loja</span></div>
           </div>
-          <a class="button button-dark" href="https://www.google.com/maps/search/?api=1&amp;query=Comercial+Narcizo+Lagoa+Grande+PE" target="_blank" rel="noopener noreferrer">Buscar no Google Maps <span aria-hidden="true">↗</span></a>
+          <p class="location-pending">O link de rota será ativado quando a loja confirmar o endereço.</p>
         </div>
         <div class="map-card">
           <div class="map-art" aria-hidden="true">
             <span class="map-road road-one"></span><span class="map-road road-two"></span><span class="map-road road-three"></span>
             <span class="map-block block-one"></span><span class="map-block block-two"></span><span class="map-block block-three"></span>
-            <span class="map-pin"><span>⌖</span></span>
-            <span class="map-label">LAGOA GRANDE <b>· PE</b></span>
+            <span class="map-label">ENDEREÇO <b>A CONFIRMAR</b></span>
           </div>
-          <p class="map-caption"><span class="map-caption-dot"></span> Localização aproximada da cidade — não indica o endereço da loja.</p>
+          <p class="map-caption"><span class="map-caption-dot"></span> Ilustração decorativa — não representa o endereço ou a localização da loja.</p>
         </div>
       </div>
     </section>
 
     <section class="contact-banner" id="contato">
       <div class="container contact-inner">
-        <div><p class="eyebrow"><span></span> Uma proposta DuoWeb</p><h2>Mais perto dos<br><em>seus clientes.</em></h2></div>
+        <div><p class="eyebrow"><span></span> Sites e soluções digitais · DuoWeb</p><h2>Mais perto dos<br><em>seus clientes.</em></h2></div>
         <div class="contact-action">
-          <p>Esta demonstração ainda não possui canais oficiais de atendimento cadastrados. Telefone e WhatsApp devem ser adicionados somente após confirmação da empresa.</p>
-          <div class="contact-pending"><span aria-hidden="true">✳</span> Canal de contato da equipe DuoWeb a confirmar antes de compartilhar a proposta.</div>
+          <p>Gostou desta proposta? A DuoWeb cria sites e soluções digitais para empresas. Solicite uma conversa sobre o projeto para o seu negócio.</p>
+          <a class="button button-lime proposal-link" id="proposal-link" href="#contato" hidden>Solicitar proposta <span aria-hidden="true">↗</span></a>
+          <p class="contact-pending" id="contact-pending"><span aria-hidden="true">✳</span> Para ativar o pedido de proposta, configure um e-mail ou WhatsApp autorizado da DuoWeb no arquivo <code>config.js</code>.</p>
+          <small class="contact-channel-note" id="contact-channel-note" hidden>Contato da DuoWeb — não é canal oficial do supermercado.</small>
         </div>
         <span class="contact-flower" aria-hidden="true">✳</span>
       </div>
@@ -203,7 +228,7 @@
       </a>
       <p class="footer-tagline">Sua compra, com mais<br>jeito de casa.</p>
       <div class="footer-links"><strong>Explore</strong><a href="#ofertas">Ofertas</a><a href="#categorias">Setores</a><a href="#sobre">A loja</a><a href="#localizacao">Como chegar</a></div>
-      <div class="footer-links"><strong>Informações</strong><span>Lagoa Grande — PE</span><span>Endereço a confirmar</span><span>Telefone a confirmar</span></div>
+      <div class="footer-links"><strong>Informações</strong><span>Lagoa Grande — PE</span><span>Endereço a confirmar</span><span>Contato da loja a confirmar</span></div>
     </div>
     <div class="container footer-bottom">
       <span>© <span id="current-year"></span> Comercial Narcizo · projeto demonstrativo independente por DuoWeb</span>

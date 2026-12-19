@@ -10,7 +10,7 @@ Abra `index.html` no navegador. Para testar mais próximo de uma publicação we
 python3 -m http.server 8000
 ```
 
-Depois acesse `http://localhost:8000`. Não há dependências de instalação nem etapa de compilação. As fontes e fotografias de demonstração carregam de serviços externos; o restante do site é estático.
+Depois acesse `http://localhost:8000`. Não há dependências de instalação nem etapa de compilação. As fotografias de demonstração carregam de um serviço externo; o restante do site é estático.
 
 ## Atualizar promoções
 
@@ -35,6 +35,20 @@ Edite `promocoes.js`. Cada objeto usa esta estrutura:
 - Para editar uma oferta, altere os campos do objeto. Para removê-la, apague o objeto da lista ou mude seu status para `rascunho`.
 - Use valores, unidade, nome, imagem e período conferidos e autorizados pelo estabelecimento. Os dados já incluídos são fictícios e devem ser substituídos antes de qualquer apresentação como oferta real.
 - Imagens próprias podem ser adicionadas em `assets/images/` e referenciadas, por exemplo, como `assets/images/tomate.jpg`.
+- Prefira arquivos WebP ou JPEG otimizados, com dimensões adequadas ao uso; as imagens de cartões são carregadas sob demanda.
+
+## Contato autorizado da DuoWeb
+
+Edite `config.js` e preencha pelo menos um dos campos abaixo com o canal oficial e autorizado da DuoWeb:
+
+```js
+window.DUOWEB_CONTACT = {
+  email: "contato@exemplo.com",
+  whatsapp: "55DDDNUMERO"
+};
+```
+
+O número do WhatsApp deve incluir DDI, DDD e número, somente com dígitos (11 a 15 dígitos). Quando WhatsApp e e-mail estiverem válidos, o botão prioriza WhatsApp; sem um contato válido, o site mostra uma instrução no lugar de inventar um endereço ou número. Este canal é da DuoWeb, nunca do supermercado.
 
 ## Publicar no GitHub Pages
 
@@ -60,7 +74,8 @@ Peça autorização para usar o nome comercial, logotipo e fotografias; confirme
 
 ## Observações
 
-- O link de mapa abre uma busca pelo nome e cidade; não marca um endereço confirmado.
-- O contato do supermercado e o canal da equipe DuoWeb não estão simulados: ambos permanecem como “a confirmar” até que os responsáveis forneçam informações corretas.
-- As imagens externas são ilustrativas e dependem de conexão. Se uma imagem de oferta não carregar, o cartão continua legível com um espaço reservado.
+- O endereço e o link de rota permanecem pendentes até confirmação pela loja. A arte do mapa é somente decorativa.
+- O contato oficial da loja não está simulado; o CTA de proposta usa apenas o canal autorizado configurado em `config.js`.
+- As imagens externas são ilustrativas e dependem de conexão. Se uma imagem não carregar, a página preserva o cartão e mostra um espaço reservado.
+- O favicon e a arte Open Graph são provisórios e identificam este projeto como demonstração independente.
 - O projeto usa identidade tipográfica provisória e não reproduz logotipos oficiais.

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#153d2b"/>
+  <circle cx="1020" cy="155" r="205" fill="#d7ed69" opacity=".12"/>
+  <circle cx="1115" cy="520" r="260" fill="#d7ed69" opacity=".07"/>
+  <path d="M0 520c180-115 340-70 505-15 174 58 314 38 480-70 88-57 155-76 215-85v280H0Z" fill="#102e21" opacity=".75"/>
+  <g fill="none" stroke="#d7ed69" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M87 101h76l-7 54H94l-7-54Z" stroke-width="5"/>
+    <path d="M105 101a20 20 0 0 1 40 0m-40 20v17m20-17v17m20-17v17" stroke-width="5"/>
+  </g>
+  <text x="190" y="126" fill="#d7ed69" font-family="Arial,sans-serif" font-size="24" font-weight="700" letter-spacing="5">DUOWEB · PROJETO DEMONSTRATIVO</text>
+  <text x="82" y="310" fill="#ffffff" font-family="Georgia,serif" font-size="78">Comercial Narcizo</text>
+  <text x="88" y="386" fill="#d7ed69" font-family="Georgia,serif" font-size="48" font-style="italic">Uma vitrine digital para Lagoa Grande</text>
+  <rect x="88" y="454" width="364" height="54" rx="4" fill="#d7ed69"/>
+  <text x="112" y="489" fill="#102e21" font-family="Arial,sans-serif" font-size="19" font-weight="700" letter-spacing="1">DEMONSTRAÇÃO INDEPENDENTE</text>
+</svg>
