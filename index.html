@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153d2b">
+  <meta name="description" content="Demonstração de uma experiência digital para o Comercial Narcizo, em Lagoa Grande, Pernambuco.">
+  <meta property="og:title" content="Comercial Narcizo — demonstração">
+  <meta property="og:description" content="Uma proposta de vitrine digital para ofertas, categorias e informações da loja.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:,">
+  <title>Comercial Narcizo | Vitrine demonstrativa</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="style.css">
+  <script src="promocoes.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="demo-strip" role="note">
+    <span class="demo-dot" aria-hidden="true"></span>
+    Projeto demonstrativo independente — este não é um site oficial da loja
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Comercial Narcizo, início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 42 42" fill="none"><path d="M7 16h28l-2.4 19H9.4L7 16Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M14 16a7 7 0 0 1 14 0M14 23v6m7-6v6m7-6v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="m9 10 5 2m19-2-5 2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-copy"><strong>COMERCIAL</strong><span>NARCIZO</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Navegação principal">
+        <a href="#ofertas">Ofertas</a>
+        <a href="#categorias">Setores</a>
+        <a href="#sobre">A loja</a>
+        <a href="#localizacao">Como chegar</a>
+        <a class="nav-cta" href="#contato">Fale com a gente <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" id="inicio">
+      <div class="hero-photo" aria-hidden="true"></div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <p class="eyebrow hero-eyebrow"><span></span> Lagoa Grande, Pernambuco</p>
+        <h1>O melhor da feira.<br><em>Perto de você.</em></h1>
+        <p class="hero-intro">Uma vitrine digital pensada para deixar as compras do dia a dia mais simples — e as boas ofertas mais fáceis de encontrar.</p>
+        <div class="hero-actions">
+          <a class="button button-lime" href="#ofertas">Ver ofertas da semana <span aria-hidden="true">↓</span></a>
+          <a class="button button-ghost" href="#localizacao">Conhecer a loja</a>
+        </div>
+        <p class="hero-footnote">Ofertas e informações desta página são ilustrativas.</p>
+      </div>
+      <div class="hero-stamp" aria-hidden="true"><span>FRESCO<br>TODO DIA</span><b>✳</b></div>
+    </section>
+
+    <section class="trust-row" aria-label="Destaques">
+      <div class="container trust-inner">
+        <p><span class="trust-icon">✳</span> Compra do seu jeito</p>
+        <p><span class="trust-icon">⌖</span> Lagoa Grande — PE</p>
+        <p><span class="trust-icon">♡</span> Feito para a comunidade</p>
+      </div>
+    </section>
+
+    <section class="section offers-section" id="ofertas">
+      <div class="container">
+        <div class="section-heading offers-heading">
+          <div>
+            <p class="eyebrow"><span></span> Achados da semana</p>
+            <h2>Oferta boa<br><em>é oferta fácil.</em></h2>
+          </div>
+          <p class="section-lead">Confira os destaques e encontre rapidinho o que precisa. Os itens e valores abaixo são exemplos fictícios desta demonstração.</p>
+        </div>
+
+        <div class="offer-tools">
+          <div class="filter-list" role="group" aria-label="Filtrar ofertas por categoria" id="category-filters">
+            <button class="filter-chip is-active" type="button" data-category="todas" aria-pressed="true">Todas</button>
+            <button class="filter-chip" type="button" data-category="hortifruti" aria-pressed="false">Hortifruti</button>
+            <button class="filter-chip" type="button" data-category="mercearia" aria-pressed="false">Mercearia</button>
+            <button class="filter-chip" type="button" data-category="laticinios" aria-pressed="false">Laticínios</button>
+            <button class="filter-chip" type="button" data-category="bebidas" aria-pressed="false">Bebidas</button>
+          </div>
+          <label class="search-box">
+            <span class="sr-only">Buscar nas ofertas</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+            <input id="offer-search" type="search" placeholder="Buscar produto" autocomplete="off">
+          </label>
+        </div>
+        <p class="demo-price-note"><span aria-hidden="true">ⓘ</span> Preços, produtos e validade são fictícios. Não representam ofertas reais do estabelecimento.</p>
+        <div class="product-grid" id="product-grid" aria-live="polite"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span aria-hidden="true">⌕</span>
+          <h3>Nenhuma oferta por aqui</h3>
+          <p>Tente outra categoria ou busca.</p>
+          <button type="button" class="text-button" id="clear-filters">Limpar filtros <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="category-section" id="categorias">
+      <div class="container">
+        <div class="section-heading category-heading">
+          <div>
+            <p class="eyebrow"><span></span> Um mercado completo</p>
+            <h2>Um pouco de <em>tudo.</em></h2>
+          </div>
+          <p class="section-lead">Passeie pelos setores e encontre o que faz parte da sua lista.</p>
+        </div>
+        <div class="category-grid">
+          <button class="category-card category-produce" type="button" data-category="hortifruti">
+            <span class="category-number">01 / FRESQUINHOS</span><span class="category-name">Hortifruti</span><span class="category-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="category-card category-pantry" type="button" data-category="mercearia">
+            <span class="category-number">02 / TODO DIA</span><span class="category-name">Mercearia</span><span class="category-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="category-card category-dairy" type="button" data-category="laticinios">
+            <span class="category-number">03 / GELADINHOS</span><span class="category-name">Laticínios</span><span class="category-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="category-card category-drinks" type="button" data-category="bebidas">
+            <span class="category-number">04 / PARA BRINDAR</span><span class="category-name">Bebidas</span><span class="category-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="category-card category-meat" type="button" data-category="carnes">
+            <span class="category-number">05 / PARA A MESA</span><span class="category-name">Carnes</span><span class="category-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="category-card category-care" type="button" data-category="higiene">
+            <span class="category-number">06 / AUTOCUIDADO</span><span class="category-name">Higiene pessoal</span><span class="category-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="category-card category-clean" type="button" data-category="limpeza">
+            <span class="category-number">07 / CASA EM ORDEM</span><span class="category-name">Limpeza</span><span class="category-arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section" id="sobre">
+      <div class="container about-layout">
+        <div class="about-image-wrap">
+          <img class="about-image" src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&amp;fit=crop&amp;w=1000&amp;q=82" alt="Banca de frutas e verduras coloridas em um mercado" loading="lazy">
+          <span class="image-caption">Imagem ilustrativa — substituir por fotografia autorizada da loja.</span>
+          <span class="about-seal" aria-hidden="true">DO<br>NOSSO<br>JEITO <b>✳</b></span>
+        </div>
+        <div class="about-copy">
+          <p class="eyebrow"><span></span> Da nossa cidade</p>
+          <h2>O mercado<br>que faz parte<br><em>da rotina.</em></h2>
+          <p>O Comercial Narcizo está em Lagoa Grande, Pernambuco. Esta proposta foi criada para aproximar a loja de seus clientes também no digital.</p>
+          <p class="about-pending"><span aria-hidden="true">✳</span> História, diferenciais e fotos oficiais serão incluídos após confirmação e autorização do estabelecimento.</p>
+          <a class="text-button" href="#contato">Conheça a proposta <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="visit-section" id="localizacao">
+      <div class="container visit-layout">
+        <div class="visit-copy">
+          <p class="eyebrow"><span></span> Estamos por aqui</p>
+          <h2>Passa aqui<br><em>quando puder.</em></h2>
+          <p class="visit-note">A localização e os horários oficiais ainda precisam ser confirmados pela empresa.</p>
+          <div class="visit-detail">
+            <span class="detail-icon" aria-hidden="true">⌖</span>
+            <div><strong>Comercial Narcizo</strong><span>Lagoa Grande — Pernambuco</span><small>Endereço completo a confirmar</small></div>
+          </div>
+          <div class="visit-detail">
+            <span class="detail-icon" aria-hidden="true">◷</span>
+            <div><strong>Horário de funcionamento</strong><span>A confirmar com a loja</span></div>
+          </div>
+          <a class="button button-dark" href="https://www.google.com/maps/search/?api=1&amp;query=Comercial+Narcizo+Lagoa+Grande+PE" target="_blank" rel="noopener noreferrer">Buscar no Google Maps <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="map-card">
+          <div class="map-art" aria-hidden="true">
+            <span class="map-road road-one"></span><span class="map-road road-two"></span><span class="map-road road-three"></span>
+            <span class="map-block block-one"></span><span class="map-block block-two"></span><span class="map-block block-three"></span>
+            <span class="map-pin"><span>⌖</span></span>
+            <span class="map-label">LAGOA GRANDE <b>· PE</b></span>
+          </div>
+          <p class="map-caption"><span class="map-caption-dot"></span> Localização aproximada da cidade — não indica o endereço da loja.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-banner" id="contato">
+      <div class="container contact-inner">
+        <div><p class="eyebrow"><span></span> Uma proposta DuoWeb</p><h2>Mais perto dos<br><em>seus clientes.</em></h2></div>
+        <div class="contact-action">
+          <p>Esta demonstração ainda não possui canais oficiais de atendimento cadastrados. Telefone e WhatsApp devem ser adicionados somente após confirmação da empresa.</p>
+          <div class="contact-pending"><span aria-hidden="true">✳</span> Canal de contato da equipe DuoWeb a confirmar antes de compartilhar a proposta.</div>
+        </div>
+        <span class="contact-flower" aria-hidden="true">✳</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <a class="brand footer-brand" href="#inicio" aria-label="Comercial Narcizo, voltar ao início">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 42 42" fill="none"><path d="M7 16h28l-2.4 19H9.4L7 16Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M14 16a7 7 0 0 1 14 0M14 23v6m7-6v6m7-6v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+        <span class="brand-copy"><strong>COMERCIAL</strong><span>NARCIZO</span></span>
+      </a>
+      <p class="footer-tagline">Sua compra, com mais<br>jeito de casa.</p>
+      <div class="footer-links"><strong>Explore</strong><a href="#ofertas">Ofertas</a><a href="#categorias">Setores</a><a href="#sobre">A loja</a><a href="#localizacao">Como chegar</a></div>
+      <div class="footer-links"><strong>Informações</strong><span>Lagoa Grande — PE</span><span>Endereço a confirmar</span><span>Telefone a confirmar</span></div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="current-year"></span> Comercial Narcizo · projeto demonstrativo independente por DuoWeb</span>
+      <span>Não oficial · conteúdos ilustrativos</span>
+    </div>
+  </footer>
+</body>
+</html>

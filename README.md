@@ -1,0 +1,66 @@
+# Comercial Narcizo — demonstração de vitrine digital
+
+Site estático em HTML, CSS e JavaScript, criado como proposta independente de presença digital para o Comercial Narcizo, em Lagoa Grande (PE). **Não é um site oficial nem foi aprovado pelo estabelecimento.** Nomes, fotografias, preços e datas de promoção apresentados no protótipo são exemplos ilustrativos.
+
+## Executar localmente
+
+Abra `index.html` no navegador. Para testar mais próximo de uma publicação web, sirva a pasta com qualquer servidor HTTP estático, por exemplo:
+
+```sh
+python3 -m http.server 8000
+```
+
+Depois acesse `http://localhost:8000`. Não há dependências de instalação nem etapa de compilação. As fontes e fotografias de demonstração carregam de serviços externos; o restante do site é estático.
+
+## Atualizar promoções
+
+Edite `promocoes.js`. Cada objeto usa esta estrutura:
+
+```js
+{
+  nome: "Nome autorizado do produto",
+  categoria: "hortifruti",
+  precoAnterior: null, // ou número, por exemplo 8.5
+  precoPromocional: 5.49,
+  unidade: "kg",
+  imagem: "assets/images/produto.jpg",
+  dataInicial: "2026-12-01",
+  dataFinal: "2026-12-31",
+  status: "publicada" // use "rascunho" para ocultar
+}
+```
+
+- Categorias usadas no site: `hortifruti`, `mercearia`, `laticinios`, `bebidas`, `carnes`, `higiene` e `limpeza`.
+- As datas devem usar `AAAA-MM-DD`. Uma promoção só aparece quando seu status é `publicada` e a data atual está entre as datas inicial e final, inclusive.
+- Para editar uma oferta, altere os campos do objeto. Para removê-la, apague o objeto da lista ou mude seu status para `rascunho`.
+- Use valores, unidade, nome, imagem e período conferidos e autorizados pelo estabelecimento. Os dados já incluídos são fictícios e devem ser substituídos antes de qualquer apresentação como oferta real.
+- Imagens próprias podem ser adicionadas em `assets/images/` e referenciadas, por exemplo, como `assets/images/tomate.jpg`.
+
+## Publicar no GitHub Pages
+
+1. Envie todos os arquivos desta pasta para a raiz de um repositório GitHub.
+2. No repositório, abra **Settings → Pages**.
+3. Em **Build and deployment**, selecione **Deploy from a branch**, escolha a branch principal e a pasta **/(root)** e salve.
+4. Aguarde a publicação indicada na mesma tela. O GitHub fornecerá a URL do site.
+
+O projeto não requer compilação. Cada atualização publicada de `promocoes.js` altera as ofertas exibidas.
+
+## Antes de apresentar ao estabelecimento
+
+Peça autorização para usar o nome comercial, logotipo e fotografias; confirme os dados abaixo e substitua todo conteúdo demonstrativo. Não divulgue ofertas até validar preço, disponibilidade e validade com a loja.
+
+- Endereço completo e localização precisa no mapa.
+- Telefone e número de WhatsApp oficiais, com autorização para contato.
+- Dias e horários de funcionamento, incluindo feriados.
+- História, descrição, diferenciais e canais sociais oficiais.
+- Fotografias autorizadas da fachada, interior e produtos.
+- Lista de produtos e categorias realmente disponíveis.
+- Ofertas verdadeiras, preços, unidades, estoque e datas de vigência.
+- Responsável pela aprovação e frequência de atualização do conteúdo.
+
+## Observações
+
+- O link de mapa abre uma busca pelo nome e cidade; não marca um endereço confirmado.
+- O contato do supermercado e o canal da equipe DuoWeb não estão simulados: ambos permanecem como “a confirmar” até que os responsáveis forneçam informações corretas.
+- As imagens externas são ilustrativas e dependem de conexão. Se uma imagem de oferta não carregar, o cartão continua legível com um espaço reservado.
+- O projeto usa identidade tipográfica provisória e não reproduz logotipos oficiais.
