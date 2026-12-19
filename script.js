@@ -231,6 +231,83 @@
   const proposalLink = document.querySelector("#proposal-link");
   const contactPending = document.querySelector("#contact-pending");
   const contactNote = document.querySelector("#contact-channel-note");
+  const store = window.DADOS_LOJA || {};
+  const storeAddress = document.querySelector("#store-address");
+  const routeLink = document.querySelector("#store-route");
+  const pendingLocationText = document.querySelector(".location-pending");
+  const storeHours = document.querySelector("#store-hours");
+  const storeChannels = document.querySelector("#store-channels");
+  const paymentList = document.querySelector("#payment-list");
+  const serviceList = document.querySelector("#service-list");
+  const storeSocial = document.querySelector("#store-social");
+
+  const addressParts = [store.enderecoCompleto, store.bairro, store.pontoReferencia].filter((value) => typeof value === "string" && value.trim());
+  if (addressParts.length) {
+    storeAddress.querySelector("span").textContent = addressParts.join(" · ");
+  }
+  if (typeof store.linkLocalizacao === "string" && /^https?:\/\//.test(store.linkLocalizacao)) {
+    routeLink.href = store.linkLocalizacao;
+    routeLink.hidden = false;
+    pendingLocationText.hidden = true;
+  }
+
+  if (store.horarios && typeof store.horarios === "object") {
+    const rows = Object.entries(store.horarios).map(([day, schedule]) => {
+      const hasData = typeof schedule === "object" && (schedule.abertura || schedule.fechamento);
+      const label = schedule && schedule.fechado
+        ? "Fechado"
+        : hasData
+          ? `${schedule.abertura || "A confirmar"} — ${schedule.fechamento || "A confirmar"}${schedule.intervalo ? ` · intervalo ${schedule.intervalo}` : ""}`
+          : "A confirmar";
+      return `<div><span>${day}</span><strong>${label}</strong></div>`;
+    });
+    const holidays = typeof store.feriados === "string" && store.feriados.trim()
+      ? `<p>Feriados: ${store.feriados}</p>`
+      : "<p>Feriados: a confirmar com o estabelecimento.</p>";
+    storeHours.innerHTML = rows.join("") + holidays;
+  }
+
+  const channelParts = [];
+  if (typeof store.telefone === "string" && store.telefone.trim()) {
+    const digits = store.telefone.replace(/\D/g, "");
+    channelParts.push(`<a href="tel:+${digits}" aria-label="Ligar para o Comercial Narcizo">Telefone: ${store.telefone}</a>`);
+  }
+  if (typeof store.whatsapp === "string" && store.whatsapp.replace(/\D/g, "").length >= 11) {
+    const digits = store.whatsapp.replace(/\D/g, "");
+    channelParts.push(`<a href="https://wa.me/${digits}?text=${encodeURIComponent("Olá! Gostaria de informações sobre o supermercado.")}" target="_blank" rel="noopener noreferrer">WhatsApp da loja</a>`);
+  }
+  storeChannels.innerHTML = channelParts.length
+    ? `<strong>Contato da loja</strong>${channelParts.join("")}`
+    : "<strong>Contato da loja</strong><span>A confirmar</span>";
+
+  paymentList.textContent = Array.isArray(store.formasPagamento) && store.formasPagamento.length
+    ? store.formasPagamento.join(" · ")
+    : "A confirmar";
+  serviceList.textContent = Array.isArray(store.servicos) && store.servicos.length
+    ? store.servicos.join(" · ")
+    : "A confirmar";
+
+  if (store.redesSociais && typeof store.redesSociais === "object") {
+    const socialLinks = [];
+    if (/^https?:\/\//.test(store.redesSociais.instagram || "")) {
+      socialLinks.push(`<a href="${store.redesSociais.instagram}" target="_blank" rel="noopener noreferrer">Instagram</a>`);
+    }
+    if (/^https?:\/\//.test(store.redesSociais.facebook || "")) {
+      socialLinks.push(`<a href="${store.redesSociais.facebook}" target="_blank" rel="noopener noreferrer">Facebook</a>`);
+    }
+    if (socialLinks.length) {
+      storeSocial.hidden = false;
+      storeSocial.innerHTML = `<strong>Redes sociais</strong>${socialLinks.join("")}`;
+    }
+  }
+
+  const offersUpdate = document.querySelector("#offers-update");
+  if (offersUpdate) {
+    const updated = typeof store.ultimaAtualizacaoOfertas === "string" ? store.ultimaAtualizacaoOfertas.trim() : "";
+    offersUpdate.textContent = updated
+      ? `Última atualização das ofertas: ${updated}.`
+      : "Última atualização das ofertas: a confirmar com o estabelecimento.";
+  }
   const whatsapp = typeof contact.whatsapp === "string" ? contact.whatsapp.replace(/\D/g, "") : "";
   const email = typeof contact.email === "string" ? contact.email.trim() : "";
   if (whatsapp.length >= 11 && whatsapp.length <= 15) {

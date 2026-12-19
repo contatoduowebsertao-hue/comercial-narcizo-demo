@@ -56,6 +56,20 @@ window.DUOWEB_CONTACT = {
 
 O número do WhatsApp deve incluir DDI, DDD e número, somente com dígitos (11 a 15 dígitos). Quando WhatsApp e e-mail estiverem válidos, o botão prioriza WhatsApp; sem um contato válido, o site mostra uma instrução no lugar de inventar um endereço ou número. Este canal é da DuoWeb, nunca do supermercado.
 
+## Dados comerciais da loja
+
+Edite `dados-loja.js` para configurar separadamente as informações autorizadas do Comercial Narcizo:
+
+- Nome, endereço completo, bairro e ponto de referência.
+- Telefone, WhatsApp e link exato de localização no Google Maps.
+- Horários por dia da semana, intervalos, dias fechados e feriados.
+- Formas de pagamento e serviços oferecidos.
+- Instagram, Facebook e data da última atualização das ofertas.
+
+Todas as informações começam vazias ou pendentes. Não preencha com dados reais sem autorização. Quando um campo está vazio, o site mostra uma indicação de confirmação pendente e oculta canais que não podem ser ativados com segurança.
+
+O quadro de horários aceita configurações como `"09:00"` e `"18:00"` e permite marcar um dia como fechado. Nenhum horário fictício é exibido automaticamente.
+
 ## Publicar no GitHub Pages
 
 1. Envie todos os arquivos desta pasta para a raiz de um repositório GitHub.

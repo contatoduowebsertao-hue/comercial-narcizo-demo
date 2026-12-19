@@ -186,6 +186,19 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .location-pending::before { color: #819941; content: "ⓘ"; }
 .map-label { top: 50%; }
 .map-pin { display: none; }
+.store-channels, .store-address, .store-extras, .store-social { display: grid; gap: 7px; margin-top: 14px; color: #60705c; font-size: 13px; }
+.store-route[hidden], #store-route[hidden] { display: none; }
+.store-channels a, .store-social a { width: fit-content; color: var(--forest); font-weight: 700; }
+.store-channels strong, .store-address strong, .store-extras strong, .store-social strong { color: #394b3b; }
+.store-extras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.store-extras div { display: grid; gap: 5px; padding: 11px; background: #eceee4; }
+.hours-table { display: grid; gap: 0; margin-top: 18px; border: 1px solid #dde3d5; background: white; }
+.hours-table div { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 9px 11px; border-bottom: 1px solid #e9ede3; font-size: 12px; }
+.hours-table div:last-of-type { border-bottom: 0; }
+.hours-table strong { color: #53634f; text-align: right; }
+.hours-table p { margin: 0; padding: 10px 11px; color: #7a8375; font-size: 11px; }
+.hours-pending { border-bottom: 1px solid #e9ede3; }
+.offers-update { margin: -10px 0 18px; color: #747d70; font-size: 11px; }
 
 .contact-banner { position: relative; overflow: hidden; padding-block: 77px; color: white; background: #1b4a33; }
 .contact-inner { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 60px; }
@@ -293,6 +306,8 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
   .map-caption { font-size: 11px; line-height: 1.5; }
   .map-label { font-size: 11px; }
   .visit-note, .visit-detail strong, .visit-detail span, .visit-detail small { font-size: 13px; }
+  .store-channels, .store-address, .store-extras, .store-social, .hours-table div { font-size: 13px; }
+  .store-extras { grid-template-columns: 1fr; }
   .image-caption { font-size: 11px; }
   .contact-banner { padding-block: 65px; }
   .contact-inner { align-items: flex-start; flex-direction: column; gap: 25px; }

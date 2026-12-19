@@ -1,96 +1,24 @@
-// Dados ilustrativos. Substitua pelos dados reais somente após autorização da loja.
-// Datas usam o formato AAAA-MM-DD; o status deve ser "publicada" para exibir a oferta.
-// Deixe precoAnterior como null para não mostrar preço anterior.
+// Dados totalmente ilustrativos. Substitua após autorização do estabelecimento.
 window.PROMOCOES = [
-  {
-    nome: "Tomate italiano",
-    categoria: "hortifruti",
-    precoAnterior: 7.99,
-    precoPromocional: 5.49,
-    unidade: "kg",
-    marca: null,
-    disponibilidade: "Disponibilidade ilustrativa",
-    imagem: "https://images.unsplash.com/photo-1546094096-0df4bcaaa337?auto=format&fit=crop&w=640&q=72",
-    dataInicial: "2026-12-01",
-    dataFinal: "2027-01-31",
-    status: "publicada"
-  },
-  {
-    nome: "Arroz tipo 1",
-    categoria: "mercearia",
-    precoAnterior: 29.90,
-    precoPromocional: 24.90,
-    unidade: "pacote de 5 kg",
-    marca: null,
-    disponibilidade: "Disponibilidade ilustrativa",
-    imagem: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=640&q=72",
-    dataInicial: "2026-12-01",
-    dataFinal: "2027-01-31",
-    status: "publicada"
-  },
-  {
-    nome: "Leite integral",
-    categoria: "laticinios",
-    precoAnterior: null,
-    precoPromocional: 5.29,
-    unidade: "litro",
-    marca: null,
-    disponibilidade: "Disponibilidade ilustrativa",
-    imagem: "https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=640&q=72",
-    dataInicial: "2026-12-01",
-    dataFinal: "2027-01-31",
-    status: "publicada"
-  },
-  {
-    nome: "Suco de laranja",
-    categoria: "bebidas",
-    precoAnterior: 8.49,
-    precoPromocional: 6.99,
-    unidade: "litro",
-    marca: null,
-    disponibilidade: "Disponibilidade ilustrativa",
-    imagem: "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=640&q=72",
-    dataInicial: "2026-12-01",
-    dataFinal: "2027-01-31",
-    status: "publicada"
-  },
-  {
-    nome: "Corte bovino",
-    categoria: "carnes",
-    precoAnterior: 39.90,
-    precoPromocional: 34.90,
-    unidade: "kg",
-    marca: null,
-    disponibilidade: "Disponibilidade ilustrativa",
-    imagem: "https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=640&q=72",
-    dataInicial: "2026-12-12",
-    dataFinal: "2027-01-31",
-    status: "publicada"
-  },
-  {
-    nome: "Kit de higiene",
-    categoria: "higiene",
-    precoAnterior: 32.90,
-    precoPromocional: 27.90,
-    unidade: "kit",
-    marca: null,
-    disponibilidade: "Disponibilidade ilustrativa",
-    imagem: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=640&q=72",
-    dataInicial: "2026-12-10",
-    dataFinal: "2027-01-31",
-    status: "publicada"
-  },
-  {
-    nome: "Detergente neutro",
-    categoria: "limpeza",
-    precoAnterior: 3.49,
-    precoPromocional: 2.79,
-    unidade: "500 ml",
-    marca: null,
-    disponibilidade: "Disponibilidade ilustrativa",
-    imagem: "https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&fit=crop&w=640&q=72",
-    dataInicial: "2026-12-08",
-    dataFinal: "2027-01-31",
-    status: "publicada"
-  }
+  { nome:"Tomate italiano",categoria:"hortifruti",precoAnterior:7.99,precoPromocional:5.49,unidade:"kg",marca:null,disponibilidade:"Disponibilidade ilustrativa",imagem:"https://images.unsplash.com/photo-1546094096-0df4bcaaa337?auto=format&fit=crop&w=640&q=72",dataInicial:"2026-12-01",dataFinal:"2027-01-31",status:"publicada" },
+  { nome:"Batata inglesa",categoria:"hortifruti",precoAnterior:6.49,precoPromocional:4.99,unidade:"kg",marca:null,disponibilidade:"Disponibilidade ilustrativa",imagem:"https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=640&q=72",dataInicial:"2026-12-05",dataFinal:"2027-01-31",status:"publicada" },
+  { nome:"Cebola branca",categoria:"hortifruti",precoAnterior:5.99,precoPromocional:4.79,unidade:"kg",marca:null,disponibilidade:"Disponibilidade ilustrativa",imagem:"https://images.unsplash.com/photo-1508747703725-719777637510?auto=format&fit=crop&w=640&q=72",dataInicial:"2026-12-08",dataFinal:"2027-01-31",status:"publicada" },
+  { nome:"Arroz tipo 1",categoria:"mercearia",precoAnterior:29.90,precoPromocional:24.90,unidade:"pacote de 5 kg",marca:null,disponibilidade:"Disponibilidade ilustrativa",imagem:"https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=640&q=72",dataInicial:"2026-12-01",dataFinal:"2027-01-31",status:"publicada" },
+  { nome:"Feijão carioca",categoria:"mercearia",precoAnterior:9.49,precoPromocional:7.99,unidade:"pacote de 1 kg",marca:null,disponibilidade:"Disponibilidade ilustrativa",imagem:"https://images.unsplash.com/photo-1604321275128-6c55d3e8ee7a?auto=format&fit=crop&w=640&q=72",dataInicial:"2026-12-06",dataFinal:"2027-01-31",status:"publicada" },
+  { nome:"Macarrão espaguete",categoria:"mercearia",precoAnterior:6.29,precoPromocional:4.89,unidade:"pacote de 500 g",marca:null,disponibilidade:"Disponibilidade ilustrativa",imagem:"https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=640&q=72",dataInicial:"2026-12-09",dataFinal:"2027-01-31",status:"publicada" },
+  { nome:"Leite integral",categoria:"laticinios",precoAnterior:null,precoPromocional:5.29,unidade:"litro",marca:null,disponibilidade:"Disponibilidade ilustrativa",imagem:"https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=640&q=72",dataInicial:"2026-12-01",dataFinal:"2027-01-31",status:"publicada" },
+  { nome:"Queijo mussarela",categoria:"laticinios",precoAnterior:39.90,precoPromocional:34.90,unidade:"kg",marca:null,disponibilidade:"Disponibilidade ilustrativa",imagem:"https://images.unsplash.com/photo-1452195100486-9cc805987862?auto=format&fit=crop&w=640&q=72",dataInicial:"2026-12-07",dataFinal:"2027-01-31",status:"publicada" },
+  { nome:"Iogurte natural",categoria:"laticinios",precoAnterior:12.49,precoPromocional:9.99,unidade:"2 unidades",marca:null,disponibilidade:"Disponibilidade ilustrativa",imagem:"https://images.unsplash.com/photo-1571212515416-fca77dcb79e7?auto=format&fit=crop&w=640&q=72",dataInicial:"2026-12-10",dataFinal:"2027-01-31",status:"publicada" },
+  { nome:"Suco de laranja",categoria:"bebidas",precoAnterior:8.49,precoPromocional:6.99,unidade:"litro",marca:null,disponibilidade:"Disponibilidade ilustrativa",imagem:"https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=640&q=72",dataInicial:"2026-12-01",dataFinal:"2027-01-31",status:"publicada" },
+  { nome:"Água mineral",categoria:"bebidas",precoAnterior:5.49,precoPromocional:4.49,unidade:"garrafão de 5 litros",marca:null,disponibilidade:"Disponibilidade ilustrativa",imagem:"https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=640&q=72",dataInicial:"2026-12-11",dataFinal:"2027-01-31",status:"publicada" },
+  { nome:"Refrigerante",categoria:"bebidas",precoAnterior:9.99,precoPromocional:7.99,unidade:"garrafa de 2 litros",marca:null,disponibilidade:"Disponibilidade ilustrativa",imagem:"https://images.unsplash.com/photo-1629203851122-3726ecdf080e?auto=format&fit=crop&w=640&q=72",dataInicial:"2026-12-12",dataFinal:"2027-01-31",status:"publicada" },
+  { nome:"Corte bovino",categoria:"carnes",precoAnterior:39.90,precoPromocional:34.90,unidade:"kg",marca:null,disponibilidade:"Disponibilidade ilustrativa",imagem:"https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=640&q=72",dataInicial:"2026-12-12",dataFinal:"2027-01-31",status:"publicada" },
+  { nome:"Frango inteiro",categoria:"carnes",precoAnterior:18.90,precoPromocional:15.90,unidade:"kg",marca:null,disponibilidade:"Disponibilidade ilustrativa",imagem:"https://images.unsplash.com/photo-1587593810167-a84920ea0781?auto=format&fit=crop&w=640&q=72",dataInicial:"2026-12-13",dataFinal:"2027-01-31",status:"publicada" },
+  { nome:"Linguiça artesanal",categoria:"carnes",precoAnterior:26.90,precoPromocional:22.90,unidade:"kg",marca:null,disponibilidade:"Disponibilidade ilustrativa",imagem:"https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=640&q=72",dataInicial:"2026-12-14",dataFinal:"2027-01-31",status:"publicada" },
+  { nome:"Kit de higiene",categoria:"higiene",precoAnterior:32.90,precoPromocional:27.90,unidade:"kit",marca:null,disponibilidade:"Disponibilidade ilustrativa",imagem:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=640&q=72",dataInicial:"2026-12-10",dataFinal:"2027-01-31",status:"publicada" },
+  { nome:"Sabonete",categoria:"higiene",precoAnterior:4.49,precoPromocional:3.49,unidade:"unidade",marca:null,disponibilidade:"Disponibilidade ilustrativa",imagem:"https://images.unsplash.com/photo-1585837575652-2b12c2c3e1a3?auto=format&fit=crop&w=640&q=72",dataInicial:"2026-12-11",dataFinal:"2027-01-31",status:"publicada" },
+  { nome:"Creme dental",categoria:"higiene",precoAnterior:8.99,precoPromocional:6.99,unidade:"tubo",marca:null,disponibilidade:"Disponibilidade ilustrativa",imagem:"https://images.unsplash.com/photo-1559599076-9c61d8e1b7e8?auto=format&fit=crop&w=640&q=72",dataInicial:"2026-12-15",dataFinal:"2027-01-31",status:"publicada" },
+  { nome:"Detergente neutro",categoria:"limpeza",precoAnterior:3.49,precoPromocional:2.79,unidade:"500 ml",marca:null,disponibilidade:"Disponibilidade ilustrativa",imagem:"https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&fit=crop&w=640&q=72",dataInicial:"2026-12-08",dataFinal:"2027-01-31",status:"publicada" },
+  { nome:"Desinfetante",categoria:"limpeza",precoAnterior:11.99,precoPromocional:8.99,unidade:"2 litros",marca:null,disponibilidade:"Disponibilidade ilustrativa",imagem:"https://images.unsplash.com/photo-1585421514738-01798e348b17?auto=format&fit=crop&w=640&q=72",dataInicial:"2026-12-12",dataFinal:"2027-01-31",status:"publicada" },
+  { nome:"Esponja multiuso",categoria:"limpeza",precoAnterior:8.49,precoPromocional:6.49,unidade:"pacote com 4",marca:null,disponibilidade:"Disponibilidade ilustrativa",imagem:"https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=640&q=72",dataInicial:"2026-12-16",dataFinal:"2027-01-31",status:"publicada" }
 ];

@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="style.css">
   <script src="promocoes.js" defer></script>
   <script src="config.js" defer></script>
+  <script src="dados-loja.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -117,6 +118,7 @@
           </label>
         </div>
         <p class="demo-price-note"><span aria-hidden="true">ⓘ</span> Preços, produtos e validade são fictícios. Não representam ofertas reais do estabelecimento.</p>
+        <p class="offers-update" id="offers-update">Última atualização das ofertas: a confirmar com o estabelecimento.</p>
         <div class="product-grid" id="product-grid" aria-live="polite"></div>
         <p class="sr-only" id="offer-results" role="status" aria-live="polite"></p>
         <div class="empty-state" id="empty-state" hidden>
@@ -197,10 +199,27 @@
             <span class="detail-icon" aria-hidden="true">⌖</span>
             <div><strong>Comercial Narcizo</strong><span>Lagoa Grande — Pernambuco</span><small>Endereço completo a confirmar</small></div>
           </div>
+          <div class="store-channels" id="store-channels">
+            <strong>Contato da loja</strong>
+            <span>A confirmar</span>
+          </div>
           <div class="visit-detail">
             <span class="detail-icon" aria-hidden="true">◷</span>
             <div><strong>Horário de funcionamento</strong><span>A confirmar com a loja</span></div>
           </div>
+          <div class="hours-table" id="store-hours" aria-label="Horário de funcionamento">
+            <p class="hours-pending">Horários de funcionamento — a confirmar com o estabelecimento.</p>
+          </div>
+          <div class="store-extras" id="store-extras">
+            <div><strong>Formas de pagamento</strong><span id="payment-list">A confirmar</span></div>
+            <div><strong>Serviços oferecidos</strong><span id="service-list">A confirmar</span></div>
+          </div>
+          <div class="store-address" id="store-address">
+            <strong>Endereço completo</strong>
+            <span>A confirmar com o estabelecimento</span>
+          </div>
+          <div class="store-social" id="store-social" hidden></div>
+          <a class="button button-dark" id="store-route" href="#localizacao" hidden target="_blank" rel="noopener noreferrer">Abrir rota no Google Maps <span aria-hidden="true">↗</span></a>
           <p class="location-pending">O link de rota será ativado quando a loja confirmar o endereço.</p>
         </div>
         <div class="map-card">
