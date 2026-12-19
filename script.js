@@ -5,6 +5,7 @@
   const grid = document.querySelector("#product-grid");
   const emptyState = document.querySelector("#empty-state");
   const searchInput = document.querySelector("#offer-search");
+  const sortSelect = document.querySelector("#offer-sort");
   const categoryFilters = document.querySelector("#category-filters");
   let activeCategory = "todas";
 
@@ -51,6 +52,8 @@
       && typeof promo.unidade === "string"
       && promo.unidade.trim().length > 0
       && typeof promo.imagem === "string"
+      && (promo.marca === null || typeof promo.marca === "string")
+      && (promo.disponibilidade === undefined || typeof promo.disponibilidade === "string")
       && Number.isFinite(promo.precoPromocional)
       && promo.precoPromocional >= 0
       && (promo.precoAnterior === null || (Number.isFinite(promo.precoAnterior) && promo.precoAnterior >= 0))
@@ -97,6 +100,10 @@
     category.textContent = categoryNames[promo.categoria] || promo.categoria;
     const name = document.createElement("h3");
     name.textContent = promo.nome;
+    const brand = document.createElement("span");
+    brand.className = "product-brand";
+    brand.textContent = promo.marca ? `Marca: ${promo.marca}` : "";
+    brand.hidden = !promo.marca;
     const oldPrice = document.createElement("span");
     oldPrice.className = "old-price";
     oldPrice.textContent = promo.precoAnterior === null ? "" : formatPrice(promo.precoAnterior);
@@ -114,7 +121,11 @@
     expiry.className = "offer-expiry";
     expiry.textContent = `Exemplo válido até ${formatDate(promo.dataFinal)}`;
 
-    details.append(category, name, oldPrice, priceLine, expiry);
+    const availability = document.createElement("p");
+    availability.className = "offer-availability";
+    availability.textContent = promo.disponibilidade || "Disponibilidade a confirmar";
+
+    details.append(category, name, brand, oldPrice, priceLine, availability, expiry);
     card.append(imageWrap, details);
     return card;
   }
@@ -125,7 +136,12 @@
       .filter(isValidPromo)
       .filter(isActive)
       .filter((promo) => activeCategory === "todas" || promo.categoria === activeCategory)
-      .filter((promo) => normalizeText(promo.nome).includes(normalizeText(query)));
+      .filter((promo) => normalizeText(`${promo.nome} ${promo.marca || ""}`).includes(normalizeText(query)))
+      .sort((a, b) => {
+        if (sortSelect.value === "menor") return a.precoPromocional - b.precoPromocional;
+        if (sortSelect.value === "maior") return b.precoPromocional - a.precoPromocional;
+        return parseDate(b.dataInicial) - parseDate(a.dataInicial);
+      });
 
     grid.replaceChildren(...visiblePromos.map(createProductCard));
     emptyState.hidden = visiblePromos.length > 0;
@@ -174,9 +190,11 @@
   });
 
   searchInput.addEventListener("input", renderPromos);
+  sortSelect.addEventListener("change", renderPromos);
   document.querySelector("#clear-filters").addEventListener("click", () => {
     activeCategory = "todas";
     searchInput.value = "";
+    sortSelect.value = "recentes";
     categoryFilters.querySelectorAll(".filter-chip").forEach((chip, index) => {
       chip.classList.toggle("is-active", index === 0);
       chip.setAttribute("aria-pressed", String(index === 0));

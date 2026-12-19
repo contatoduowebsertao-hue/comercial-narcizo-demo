@@ -23,6 +23,8 @@ Edite `promocoes.js`. Cada objeto usa esta estrutura:
   precoAnterior: null, // ou número, por exemplo 8.5
   precoPromocional: 5.49,
   unidade: "kg",
+  marca: null, // opcional
+  disponibilidade: "Disponibilidade ilustrativa",
   imagem: "assets/images/produto.jpg",
   dataInicial: "2026-12-01",
   dataFinal: "2026-12-31",
@@ -31,6 +33,10 @@ Edite `promocoes.js`. Cada objeto usa esta estrutura:
 ```
 
 - Categorias usadas no site: `hortifruti`, `mercearia`, `laticinios`, `bebidas`, `carnes`, `higiene` e `limpeza`.
+- `marca` é opcional; use `null` enquanto não houver uma marca confirmada.
+- `disponibilidade` é opcional e deve mostrar apenas texto autorizado, como `Disponível na loja` ou `A confirmar`.
+- Use a busca para localizar nome ou marca.
+- Use o seletor de ordenação para mostrar as ofertas mais recentes, pelo menor preço ou pelo maior preço.
 - As datas devem usar `AAAA-MM-DD`. Uma promoção só aparece quando seu status é `publicada` e a data atual está entre as datas inicial e final, inclusive.
 - Para editar uma oferta, altere os campos do objeto. Para removê-la, apague o objeto da lista ou mude seu status para `rascunho`.
 - Use valores, unidade, nome, imagem e período conferidos e autorizados pelo estabelecimento. Os dados já incluídos são fictícios e devem ser substituídos antes de qualquer apresentação como oferta real.

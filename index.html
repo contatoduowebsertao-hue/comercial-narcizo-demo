@@ -107,6 +107,14 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
             <input id="offer-search" type="search" placeholder="Buscar produto" autocomplete="off">
           </label>
+          <label class="sort-box">
+            <span>Ordenar</span>
+            <select id="offer-sort" aria-label="Ordenar promoções">
+              <option value="recentes">Mais recentes</option>
+              <option value="menor">Menor preço</option>
+              <option value="maior">Maior preço</option>
+            </select>
+          </label>
         </div>
         <p class="demo-price-note"><span aria-hidden="true">ⓘ</span> Preços, produtos e validade são fictícios. Não representam ofertas reais do estabelecimento.</p>
         <div class="product-grid" id="product-grid" aria-live="polite"></div>
